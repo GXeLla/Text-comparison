@@ -1,0 +1,34 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.page {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Root layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+
+/* Main content takes remaining width */
+.main-content {
+  flex: 1;
+  background-color: #fff;
+  display: flex;
+  justify-content: center; /* center page horizontally */
+  position: relative;
+}

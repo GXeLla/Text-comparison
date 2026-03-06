@@ -1,0 +1,369 @@
+/* Base page background */
+body,
+html,
+#root {
+  background-color: #fff;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+/* Main compare page container */
+.compare-page {
+  width: 90%;
+  margin: 5% auto 0 auto;
+  min-width: 768px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+/* Top filtering wrapper */
+.filtering-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border-bottom: 1px solid #ededed;
+  padding-bottom: 16px;
+}
+
+/* Filtering row wrapper for horizontal layout */
+.filtering-row-wrapper {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Row containing dropdown + checkbox + button */
+.filtering-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 374px/1478 * 100%;
+  height: 40px;
+  min-width: 300px;
+  flex-wrap: nowrap;
+  box-sizing: border-box;
+}
+
+/* Dropdown */
+.select-dropdown {
+  flex: 0 0 155px;
+  height: 40px;
+  padding: 4px 6px 4px 14px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  color: black;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+/* Checkbox wrapper */
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 195px;
+  height: 22px;
+  box-sizing: border-box;
+  background: #fff;
+  padding-left: 4px;
+}
+.checkbox-wrapper input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+  border-width: 1px;
+  border-radius: 4px;
+  border: 1px solid var(--stroke, #e0e0e0);
+  margin: 0;
+  box-sizing: border-box;
+  appearance: none;
+  background-color: #fff;
+  cursor: pointer;
+  position: relative;
+}
+.checkbox-wrapper input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  display: none;
+  left: 4px;
+  top: 0;
+  width: 6px;
+  height: 12px;
+  border: solid #4571e4;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.checkbox-wrapper input[type="checkbox"]:checked::after {
+  display: block;
+}
+.checkbox-wrapper span {
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: 1%;
+  color: #000;
+  background: none;
+  white-space: nowrap;
+}
+
+/* Filter button wrapper if you want icon inside */
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 150px;
+  height: 42px;
+  border-radius: 6px;
+  padding: 10px 16px;
+  background: #383a4899;
+  color: #fff;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 28px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+.filter-btn img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+/* Inputs wrapper (textareas + arrow) */
+.inputs-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  box-sizing: border-box;
+  margin-top: 2px;
+}
+.inputs-wrapper > *:not(.compare-btn),
+.filtering-wrapper > * {
+  transition: opacity 0.4s ease;
+}
+.inputs-wrapper.hidden > *:not(.compare-btn),
+.filtering-wrapper.hidden > * {
+  opacity: 0;
+  pointer-events: none;
+}
+.inputs-wrapper.hidden .compare-btn {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 10000;
+}
+
+/* Textareas + arrow horizontal flow */
+.inputs {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  height: 432px;
+  box-sizing: border-box;
+}
+
+/* Textareas */
+.editable {
+  flex: 1;
+  min-width: 200px;
+  height: 432px;
+  padding: 12px;
+  font-size: 16px;
+  border-radius: 8px;
+  background-color: #f0f7ff;
+  color: #383a48;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+.editable:focus {
+  outline: none;
+  border-color: #4571e4;
+  box-shadow: 0 0 5px rgba(69, 113, 228, 0.5);
+}
+.editable:empty:before {
+  content: attr(placeholder);
+  color: #383a4899;
+  font-family: Helvetica;
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 18px;
+  line-height: 26px;
+  letter-spacing: 0px;
+}
+
+/* Arrow between textareas */
+.arrow {
+  width: 32px;
+  height: 32px;
+  background: url("arrow.png") no-repeat center center;
+  background-size: contain;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Compare button */
+.compare-btn {
+  width: 142px;
+  height: 48px;
+  border-radius: 6px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #fff;
+  background-color: #888991;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+}
+.compare-btn.active {
+  background-color: #4571e4;
+}
+
+/* Deleted / added highlights */
+.deleted {
+  background-color: #ffe5e5;
+  color: red;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.added {
+  background-color: #e5ffe5;
+  color: green;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Loader small */
+.loader-small {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 9999;
+}
+.loader-box-small {
+  width: 280px;
+  height: 80px;
+  gap: 8px;
+  opacity: 1;
+  border-width: 1px;
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px solid #e1e1e1;
+}
+.loader-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.outer-circle {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #4571e4;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+.inner-circle {
+  width: 100%;
+  height: 100%;
+  background-color: #4571e4;
+  border-radius: 50%;
+  transform: scale(0);
+  transform-origin: center;
+  transition: transform 0.2s linear;
+}
+.loader-text p {
+  margin: 4px 0;
+  color: #555;
+  width: 200;
+  height: 16;
+  opacity: 1;
+  font-family: Helvetica;
+  font-size: 10px;
+  line-height: 16px;
+}
+.loader-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.loader-progress-number {
+  width: 33px;
+  height: 20px;
+  opacity: 1;
+  color: #000;
+  font-family: Helvetica;
+  font-weight: 700;
+  font-style: Bold;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: bottom;
+}
+.bar {
+  flex: 1;
+  height: 10px;
+  background: #e3f2fd;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 0;
+}
+.bar-fill {
+  height: 100%;
+  background: #4571e4;
+  transition: width 0.1s linear;
+}
+
+/* Responsive scaling based on screen width */
+@media (max-width: 1478px) {
+  .compare-page {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .editable {
+    min-width: 150px;
+    height: 300px;
+  }
+}
