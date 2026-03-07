@@ -1,5 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
-import Sidebar from './Sidebar'
+import { BrowserRouter, Routes, Route, Navigate, HashRouter } from 'react-router-dom'
+import Sidebar from './sidebar'
 import ComparePage from './ComparePage'
 import SpellCheck from './SpellCheck'
 import SpeechToText from './SpeechToText'
@@ -9,7 +9,7 @@ import './App.css'
 
 function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <div className="app-container">
         <Sidebar />
 
@@ -25,7 +25,7 @@ function App() {
           </Routes>
         </main>
       </div>
-    </BrowserRouter>
+    </HashRouter>
   )
 }
 

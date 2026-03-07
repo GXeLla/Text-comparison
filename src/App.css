@@ -17,18 +17,23 @@ body {
   padding: 20px;
 }
 
-/* Root layout */
+
 .app-container {
   display: flex;
   min-height: 100vh;
 }
 
 
-/* Main content takes remaining width */
 .main-content {
   flex: 1;
   background-color: #fff;
   display: flex;
-  justify-content: center; /* center page horizontally */
+  justify-content: center; 
   position: relative;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
 }

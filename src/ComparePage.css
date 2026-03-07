@@ -12,7 +12,6 @@ html,
 .compare-page {
   width: 90%;
   margin: 5% auto 0 auto;
-  min-width: 768px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -47,7 +46,6 @@ html,
   gap: 24px;
   width: 374px/1478 * 100%;
   height: 40px;
-  min-width: 300px;
   flex-wrap: nowrap;
   box-sizing: border-box;
 }
@@ -127,6 +125,7 @@ html,
 
 /* Filter button wrapper if you want icon inside */
 .filter-btn {
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,7 +133,6 @@ html,
   width: 150px;
   height: 42px;
   border-radius: 6px;
-  padding: 10px 16px;
   background: #383a4899;
   color: #fff;
   font-family: Helvetica, Arial, sans-serif;
@@ -147,6 +145,7 @@ html,
   vertical-align: middle;
   cursor: pointer;
   box-sizing: border-box;
+  white-space: nowrap;
 }
 .filter-btn img {
   width: 24px;
@@ -168,8 +167,7 @@ html,
 .filtering-wrapper > * {
   transition: opacity 0.4s ease;
 }
-.inputs-wrapper.hidden > *:not(.compare-btn),
-.filtering-wrapper.hidden > * {
+.inputs-wrapper.hidden .inputs {
   opacity: 0;
   pointer-events: none;
 }
@@ -194,7 +192,7 @@ html,
 /* Textareas */
 .editable {
   flex: 1;
-  min-width: 200px;
+  max-width: 542px;
   height: 432px;
   padding: 12px;
   font-size: 16px;
@@ -252,15 +250,16 @@ html,
 }
 
 /* Deleted / added highlights */
-.deleted {
+.inputs .editable .deleted {
   background-color: #ffe5e5;
-  color: red;
+  color: red !important;
   padding: 2px 4px;
   border-radius: 4px;
 }
-.added {
+
+.inputs .editable .added {
   background-color: #e5ffe5;
-  color: green;
+  color: green !important;
   padding: 2px 4px;
   border-radius: 4px;
 }
@@ -363,7 +362,6 @@ html,
     margin-right: auto;
   }
   .editable {
-    min-width: 150px;
     height: 300px;
   }
 }
